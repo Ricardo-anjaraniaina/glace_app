@@ -1,33 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fbff;
-  --foreground: #0f172a;
-  --surface: #ffffff;
-  --surface-muted: #eff6ff;
-  --border: #dbeafe;
-  --primary: #0b3b8c;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
-  --muted: #475569;
+  --background: #FFF8EC;
+  --foreground: #17243A;
+  --surface: #FFFFFF;
+  --surface-soft: #FFFDF8;
+  --border: #E9DEC9;
+  --primary: #064A9B;
+  --primary-bright: #1685D8;
+  --primary-foreground: #FFFFFF;
+  --accent: #F5AE16;
+  --accent-foreground: #17243A;
+  --strawberry: #E85D75;
+  --muted: #667085;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
+  --color-surface-soft: var(--surface-soft);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-bright: var(--primary-bright);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-strawberry: var(--strawberry);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Segoe UI", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
 }
