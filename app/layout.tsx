@@ -13,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="fr" className="h-full scroll-smooth antialiased">
       <body
-        className="min-h-full flex flex-col bg-background text-foreground"
+        className="min-h-full flex flex-col overflow-x-hidden bg-background text-foreground"
         suppressHydrationWarning
       >
         <Header />

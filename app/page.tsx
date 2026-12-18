@@ -1,15 +1,19 @@
 import { HeroSection } from './_components/HeroSection'
-import { ProductShowcase } from './_components/ProductShowcase'
+import { FeaturedProducts } from './_components/FeaturedProducts'
+import { ProductCategoryTabs } from './_components/ProductCategoryTabs'
 import { FlavorSection } from './_components/FlavorSection'
-import { BrandLabelSection } from './_components/BrandLabelSection'
+import { BrandStory } from './_components/BrandStory'
+import { ContactCta } from './_components/ContactCta'
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <ProductShowcase />
+      <FeaturedProducts />
+      <ProductCategoryTabs />
       <FlavorSection />
-      <BrandLabelSection />
+      <BrandStory />
+      <ContactCta />
     </>
   )
 }

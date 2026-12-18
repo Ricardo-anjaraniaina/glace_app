@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF8EC;
+  --background: #FFF6EA;
   --foreground: #17243A;
   --surface: #FFFFFF;
-  --surface-soft: #FFFDF8;
-  --border: #E9DEC9;
+  --surface-soft: #FFFBF4;
+  --peach: #F8E2D4;
+  --border: #ECDCCB;
   --primary: #064A9B;
   --primary-bright: #1685D8;
   --primary-foreground: #FFFFFF;
   --accent: #F5AE16;
   --accent-foreground: #17243A;
-  --strawberry: #E85D75;
-  --muted: #667085;
+  --strawberry: #E05370;
+  --muted: #71665D;
+  --footer-bg: #0E2342;
 }
 
 @theme inline {
@@ -20,6 +22,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-soft: var(--surface-soft);
+  --color-peach: var(--peach);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-bright: var(--primary-bright);
@@ -28,8 +31,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-strawberry: var(--strawberry);
   --color-muted: var(--muted);
-  --font-sans: "Segoe UI", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --color-footer-bg: var(--footer-bg);
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, "Times New Roman", Cambria, serif;
 }
 
 body {
@@ -38,6 +42,6 @@ body {
   font-family: var(--font-sans);
 }
 
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
+.font-editorial {
+  font-family: var(--font-serif);
 }

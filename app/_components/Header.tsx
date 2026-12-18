@@ -1,50 +1,35 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { BRAND_LABEL } from '@/lib/data/showcase'
 
 const NAV_LINKS = [
   { href: '#accueil', label: 'Accueil' },
   { href: '#nos-glaces', label: 'Nos glaces' },
   { href: '#nos-saveurs', label: 'Nos saveurs' },
-  { href: '#marque', label: 'La marque' },
+  { href: '#notre-histoire', label: 'Notre histoire' },
+  { href: '#incontournables', label: 'Galerie' },
+  { href: '#contact', label: 'Contact' },
 ] as const
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <Link
+    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
+        {/* Emplacement logo réservé : texte temporaire sobre sans utiliser l'étiquette */}
+        <a
           href="#accueil"
-          className="flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          aria-label="R&H GLACE — Retour à l'accueil"
+          className="shrink-0 rounded-md px-1 py-0.5 text-base font-bold tracking-[0.14em] text-primary uppercase transition hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <div className="relative h-10 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
-            <Image
-              src={BRAND_LABEL.src}
-              alt="Logo R&H GLACE"
-              width={BRAND_LABEL.width}
-              height={BRAND_LABEL.height}
-              className="h-full w-full object-contain"
-              priority
-            />
-          </div>
-          <div className="leading-tight">
-            <span className="font-display block text-lg font-extrabold tracking-tight text-primary">
-              R&amp;H GLACE
-            </span>
-            <span className="block text-[11px] font-medium text-muted">
-              Saveurs de Menabe
-            </span>
-          </div>
-        </Link>
+          R&amp;H GLACE
+        </a>
 
+        {/* Navigation principale centrée */}
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -57,6 +42,7 @@ export function Header() {
           ))}
         </nav>
 
+        {/* CTA principal + bouton menu mobile */}
         <div className="flex items-center gap-3">
           <a
             href="#nos-glaces"
@@ -71,7 +57,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -98,13 +84,14 @@ export function Header() {
         </div>
       </div>
 
+      {/* Panneau de navigation mobile */}
       {menuOpen && (
         <nav
           id="mobile-navigation"
           aria-label="Navigation mobile"
-          className="border-t border-border bg-surface px-5 py-4 md:hidden"
+          className="border-t border-border bg-surface px-5 py-4 lg:hidden"
         >
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}

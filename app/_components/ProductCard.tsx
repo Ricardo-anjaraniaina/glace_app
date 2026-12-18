@@ -8,8 +8,7 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {/* Visuel produit avec proportions préservées */}
-      <div className="flex h-64 items-center justify-center bg-background/70 p-6">
+      <div className="flex h-60 items-center justify-center bg-surface-soft p-6">
         <Image
           src={product.imageSrc}
           alt={product.imageAlt}
@@ -19,30 +18,19 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </div>
 
-      {/* Détails produit */}
       <div className="flex flex-1 flex-col justify-between border-t border-border/70 p-6">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-block rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary ring-1 ring-border">
-              {product.category}
-            </span>
-            {product.priceNote && (
-              <span className="rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-foreground">
-                {product.priceNote}
-              </span>
-            )}
-          </div>
-
-          <h3 className="font-display mt-3 text-xl font-bold text-foreground">
+          <span className="inline-block rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary ring-1 ring-border">
+            {product.categoryLabel}
+          </span>
+          <h3 className="font-editorial mt-3 text-xl font-bold text-foreground">
             {product.name}
           </h3>
-
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {product.description}
           </p>
         </div>
 
-        {/* Saveurs associées à ce visuel */}
         <div className="mt-5 flex flex-wrap gap-2 border-t border-border/60 pt-4">
           {product.flavors.map((flavor) => {
             const isStrawberry =
@@ -50,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
             return (
               <span
                 key={flavor}
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                className={`rounded-full px-3 py-0.5 text-xs font-medium ${
                   isStrawberry
                     ? 'bg-strawberry/15 text-strawberry'
                     : 'bg-background text-foreground/85'
