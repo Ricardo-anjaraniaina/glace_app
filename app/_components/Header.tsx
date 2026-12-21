@@ -39,7 +39,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="R&H GLACE — Retour à l'accueil"
-          className="shrink-0 rounded-md px-1 py-0.5 text-base font-bold tracking-[0.14em] text-primary uppercase transition hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="font-brand shrink-0 rounded-md px-1 py-0.5 text-3xl leading-none font-normal tracking-wide text-primary transition-colors hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           R&amp;H GLACE
         </Link>

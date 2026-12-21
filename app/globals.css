@@ -33,6 +33,7 @@
   --color-muted: var(--muted);
   --color-footer-bg: var(--footer-bg);
   --font-sans: var(--font-jakarta), "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: var(--font-brand-src), var(--font-serif);
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", Cambria, serif;
 }
 
