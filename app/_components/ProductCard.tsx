@@ -7,14 +7,15 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="flex h-60 items-center justify-center bg-surface-soft p-6">
+    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-primary/10">
+      <div className="flex h-60 items-center justify-center overflow-hidden bg-gradient-to-b from-surface-soft to-peach/30 p-6">
         <Image
           src={product.imageSrc}
           alt={product.imageAlt}
           width={product.imageWidth}
           height={product.imageHeight}
-          className="max-h-full w-auto max-w-full object-contain transition duration-200 group-hover:scale-[1.02]"
+          sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
+          className="max-h-full w-auto max-w-full object-contain transition duration-500 group-hover:scale-105"
         />
       </div>
 
@@ -23,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <span className="inline-block rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary ring-1 ring-border">
             {product.categoryLabel}
           </span>
-          <h3 className="font-editorial mt-3 text-xl font-bold text-foreground">
+          <h3 className="font-editorial mt-3 text-xl font-semibold text-foreground">
             {product.name}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">

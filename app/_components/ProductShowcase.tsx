@@ -11,7 +11,7 @@ export function ProductShowcase() {
         <span className="inline-block rounded-full bg-surface px-3.5 py-1 text-xs font-semibold text-primary ring-1 ring-border">
           Nos glaces
         </span>
-        <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+        <h2 className="font-editorial mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           Barquettes, cornets et esquimaux
         </h2>
         <p className="mt-3 text-base leading-relaxed text-muted">

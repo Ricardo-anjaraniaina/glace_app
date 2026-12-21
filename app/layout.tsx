@@ -1,24 +1,51 @@
 import type { Metadata } from 'next'
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
+import { MotionProvider } from './_components/Motion'
+import { CartProvider } from './_components/CartProvider'
 import { Header } from './_components/Header'
 import { Footer } from './_components/Footer'
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap',
+})
+
+// Police du nom de marque (emplacement logo temporaire)
+const brand = localFont({
+  src: '../public/font/RusticRoadway.otf',
+  variable: '--font-brand-src',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'R&H GLACE — Saveurs de Menabe',
   description:
-    'Le plaisir glacé à tout moment ! Découvrez les barquettes, cornets et esquimaux R&H GLACE.',
+    'Le plaisir glacé à tout moment ! Découvrez et commandez les glaces R&H GLACE.',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="fr" className="h-full scroll-smooth antialiased">
+    <html lang="fr" className={`${fraunces.variable} ${jakarta.variable} ${brand.variable} h-full scroll-smooth antialiased`}>
       <body
         className="min-h-full flex flex-col overflow-x-hidden bg-background text-foreground"
         suppressHydrationWarning
       >
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <CartProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </CartProvider>
+        </MotionProvider>
       </body>
     </html>
   )

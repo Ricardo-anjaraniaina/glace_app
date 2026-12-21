@@ -32,8 +32,9 @@
   --color-strawberry: var(--strawberry);
   --color-muted: var(--muted);
   --color-footer-bg: var(--footer-bg);
-  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: Georgia, "Times New Roman", Cambria, serif;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: var(--font-brand-src), var(--font-serif);
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", Cambria, serif;
 }
 
 body {
@@ -44,4 +45,75 @@ body {
 
 .font-editorial {
   font-family: var(--font-serif);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.font-editorial {
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Fond d'ambiance : lueurs douces bleu glacier et doré */
+body {
+  background-image:
+    radial-gradient(60rem 30rem at 85% -5%, rgb(22 133 216 / 0.08), transparent 60%),
+    radial-gradient(40rem 26rem at -5% 30%, rgb(245 174 22 / 0.09), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Forme organique qui respire derrière les produits */
+@keyframes blob-morph {
+  0%, 100% { border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%; }
+  50% { border-radius: 56% 44% 46% 54% / 54% 56% 44% 46%; }
+}
+.blob-morph {
+  animation: blob-morph 12s ease-in-out infinite;
+}
+
+/* Bandeau défilant des saveurs */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Soulignement animé des liens de navigation */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-morph,
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }
