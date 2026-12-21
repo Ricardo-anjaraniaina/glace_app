@@ -1,17 +1,26 @@
+import Link from 'next/link'
+
 export function Footer() {
   return (
     <footer className="relative mt-6 bg-footer-bg text-white">
       {/* Courbe douce en haut du footer */}
-      <div
+      <svg
         aria-hidden="true"
-        className="h-6 w-full rounded-b-[2rem] bg-background"
-      />
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className="block h-8 w-full text-background sm:h-12"
+      >
+        <path
+          fill="currentColor"
+          d="M0 0h1440v14c-120 28-240 34-360 22S840 4 720 12 480 46 360 44 120 28 0 14z"
+        />
+      </svg>
 
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Colonne marque : emplacement logo réservé en texte temporaire */}
           <div className="lg:col-span-1">
-            <p className="text-base font-bold tracking-[0.14em] text-white uppercase">
+            <p className="font-editorial text-xl font-semibold tracking-[0.14em] text-white uppercase">
               R&amp;H GLACE
             </p>
             <p className="mt-3 text-sm leading-relaxed text-blue-100/80">
@@ -29,36 +38,36 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
-                <a
-                  href="#accueil"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Accueil
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-glaces"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/boutique"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Nos glaces
-                </a>
+                  Boutique
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-saveurs"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/panier"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Nos saveurs
-                </a>
+                  Mon panier
+                </Link>
               </li>
               <li>
-                <a
-                  href="#notre-histoire"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/#notre-histoire"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Notre histoire
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -70,28 +79,28 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
-                <a
-                  href="#nos-glaces"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/boutique"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Barquettes de glace
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-glaces"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/boutique"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Cornets
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-glaces"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/boutique"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Esquimaux
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -103,28 +112,28 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
-                <a
-                  href="#nos-saveurs"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/#nos-saveurs"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Vanille
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-saveurs"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/#nos-saveurs"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Coco
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#nos-saveurs"
-                  className="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                <Link
+                  href="/#nos-saveurs"
+                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Baobab
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
