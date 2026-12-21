@@ -9,9 +9,9 @@ import { HERO_FEATURED_IMAGE } from '@/lib/data/showcase'
 const EASE = [0.22, 1, 0.36, 1] as const
 
 const FLAVOR_CHIPS = [
-  { label: 'Vanille', color: '#F5E3B3', pos: 'left-0 top-10 sm:-left-2', delay: 0 },
-  { label: 'Coco', color: '#FFFFFF', pos: 'right-0 top-1/3 sm:-right-2', delay: 1.2 },
-  { label: 'Baobab', color: '#F5AE16', pos: 'bottom-8 left-4 sm:left-2', delay: 2.1 },
+  { label: 'Vanille', color: '#F5E3B3', pos: 'left-0 top-10', delay: 0 },
+  { label: 'Coco', color: '#FFFFFF', pos: 'right-0 top-1/3', delay: 1.2 },
+  { label: 'Baobab', color: '#F5AE16', pos: 'bottom-8 left-4', delay: 2.1 },
 ] as const
 
 const HEADING_LINES = ['Le plaisir glacé', 'à tout moment !']
@@ -106,7 +106,7 @@ export function HeroSection() {
         </div>
 
         {/* Colonne droite : visuel produit dominant */}
-        <div className="relative flex items-center justify-center lg:col-span-6">
+        <div className="relative flex items-center justify-center overflow-x-clip lg:col-span-6">
           <motion.div
             style={{ y: blobY }}
             initial={{ opacity: 0, scale: 0.8 }}

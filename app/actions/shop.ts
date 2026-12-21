@@ -290,7 +290,8 @@ export async function placeOrderAction(
     p_address_line: addressLine,
     p_city: city,
     p_notes: notes,
-    p_payment_provider: input.paymentProvider,
+    // Pas de paiement en ligne : toujours réglé en espèces à la réception.
+    p_payment_provider: 'cash',
   })
 
   if (error || !orderNumber) {

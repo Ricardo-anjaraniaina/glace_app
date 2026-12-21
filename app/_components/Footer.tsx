@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Colonne marque : emplacement logo réservé en texte temporaire */}
           <div className="lg:col-span-1">
-            <p className="font-brand text-3xl leading-none font-normal tracking-wide text-white">
+            <p className="font-brand text-2xl leading-none font-normal tracking-wide whitespace-nowrap text-white sm:text-3xl">
               R&amp;H GLACE
             </p>
             <p className="mt-3 text-sm leading-relaxed text-blue-100/80">

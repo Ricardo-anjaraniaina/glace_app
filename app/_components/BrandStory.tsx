@@ -6,7 +6,7 @@ export function BrandStory() {
   return (
     <section
       id="notre-histoire"
-      className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-20 overflow-x-clip px-5 py-16 sm:px-8 sm:py-24"
     >
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Étiquette de conditionnement d'origine, dans son contexte */}
@@ -16,7 +16,7 @@ export function BrandStory() {
               aria-hidden="true"
               className="absolute -inset-3 -rotate-2 rounded-[2.25rem] bg-accent/30"
             />
-            <div className="relative rotate-1 overflow-hidden rounded-[2rem] border border-border bg-surface p-5 shadow-xl shadow-primary/10 transition duration-500 hover:rotate-0 sm:p-7">
+            <div className="relative rotate-1 overflow-hidden rounded-4xl border border-border bg-surface p-5 shadow-xl shadow-primary/10 transition duration-500 hover:rotate-0 sm:p-7">
               <Image
                 src={BRAND_LABEL.src}
                 alt={BRAND_LABEL.alt}

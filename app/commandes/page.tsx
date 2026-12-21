@@ -134,8 +134,10 @@ async function OrdersList() {
               {payment && (
                 <span>
                   Paiement :{' '}
-                  <strong className="text-foreground uppercase">
-                    {payment.provider.replace('_', ' ')}
+                  <strong className="text-foreground">
+                    {payment.status === 'paid'
+                      ? 'Réglé'
+                      : 'À régler à la réception (espèces)'}
                   </strong>
                 </span>
               )}

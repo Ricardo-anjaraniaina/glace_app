@@ -7,17 +7,6 @@ import { useRouter } from 'next/navigation'
 import { useCart } from '@/app/_components/CartProvider'
 import { placeOrderAction, type PlaceOrderInput } from '@/app/actions/shop'
 
-const PAYMENT_OPTIONS: {
-  value: PlaceOrderInput['paymentProvider']
-  label: string
-}[] = [
-  { value: 'cash', label: 'Paiement à la livraison / au retrait (Espèces)' },
-  { value: 'mvola', label: 'MVola' },
-  { value: 'orange_money', label: 'Orange Money' },
-  { value: 'airtel_money', label: 'Airtel Money' },
-  { value: 'card', label: 'Carte bancaire' },
-]
-
 export default function PanierPage() {
   const router = useRouter()
   const {
@@ -36,8 +25,6 @@ export default function PanierPage() {
   const [addressLine, setAddressLine] = useState('')
   const [city, setCity] = useState('')
   const [notes, setNotes] = useState('')
-  const [paymentProvider, setPaymentProvider] =
-    useState<PlaceOrderInput['paymentProvider']>('cash')
 
   const unavailableItems = items.filter((i) => !i.isAvailable)
   const hasUnavailable = unavailableItems.length > 0
@@ -65,7 +52,7 @@ export default function PanierPage() {
         addressLine,
         city,
         notes,
-        paymentProvider,
+        paymentProvider: 'cash',
       })
 
       if (!res.ok) {
@@ -353,29 +340,15 @@ export default function PanierPage() {
                     </>
                   )}
 
-                  <div>
-                    <label
-                      htmlFor="paymentProvider"
-                      className="block text-xs font-semibold text-foreground"
-                    >
-                      Moyen de paiement
-                    </label>
-                    <select
-                      id="paymentProvider"
-                      value={paymentProvider}
-                      onChange={(e) =>
-                        setPaymentProvider(
-                          e.target.value as PlaceOrderInput['paymentProvider']
-                        )
-                      }
-                      className="mt-1 w-full rounded-xl border border-border bg-surface-soft px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-                    >
-                      {PAYMENT_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="rounded-xl border border-border bg-background px-3.5 py-3 text-sm">
+                    <p className="font-semibold text-foreground">
+                      Paiement à la réception
+                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                      {deliveryMethod === 'delivery'
+                        ? 'Vous réglez en espèces directement au livreur, à la remise de votre commande.'
+                        : 'Vous réglez en espèces au moment du retrait.'}
+                    </p>
                   </div>
 
                   <div>

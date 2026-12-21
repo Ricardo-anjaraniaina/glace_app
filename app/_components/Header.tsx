@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCart } from './CartProvider'
+import { createClient } from '@/lib/supabase/client'
+import { FiShoppingCart} from 'react-icons/fi'
 
 const NAV_LINKS = [
   { href: '/#accueil', label: 'Accueil' },
@@ -15,7 +17,28 @@ const NAV_LINKS = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
   const { user, totalCount, signOut } = useCart()
+
+  // Le lien Administration n'apparaît que pour les comptes admin
+  // (la protection réelle reste côté serveur et base de données).
+  const userId = user?.id
+  const showAdmin = Boolean(userId) && isAdmin
+  useEffect(() => {
+    if (!userId) return
+    let active = true
+    createClient()
+      .from('profiles')
+      .select('role')
+      .eq('id', userId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (active) setIsAdmin(data?.role === 'admin')
+      })
+    return () => {
+      active = false
+    }
+  }, [userId])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -33,15 +56,15 @@ export function Header() {
       }`}
     >
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 transition-all duration-300 sm:px-8 ${scrolled ? 'py-2.5' : 'py-4'}`}
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 transition-all duration-300 sm:gap-6 sm:px-8 ${scrolled ? 'py-2.5' : 'py-4'}`}
       >
         {/* Emplacement logo réservé : texte temporaire sobre sans utiliser l'étiquette */}
         <Link
           href="/"
           aria-label="R&H GLACE — Retour à l'accueil"
-          className="font-brand shrink-0 rounded-md px-1 py-0.5 text-3xl leading-none font-normal tracking-wide text-primary transition-colors hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="font-brand shrink-0 rounded-md px-1 py-0.5 text-xl leading-none min-[400px]:text-2xl sm:text-3xl font-normal tracking-wide text-primary transition-colors hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          R&amp;H GLACE
+          R&amp;H Glace
         </Link>
 
         {/* Navigation principale centrée */}
@@ -58,6 +81,14 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          {showAdmin && (
+            <Link
+              href="/admin"
+              className="nav-link rounded-md px-1 py-1 text-sm font-semibold text-primary transition hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Administration
+            </Link>
+          )}
           {user && (
             <Link
               href="/commandes"
@@ -69,12 +100,12 @@ export function Header() {
         </nav>
 
         {/* Panier + Connexion + Menu mobile */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/panier"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-sm font-semibold sm:px-4 text-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span>Panier</span>
+            <span><FiShoppingCart size={22}/></span>
             <motion.span
               key={totalCount}
               initial={{ scale: 1.6 }}
@@ -161,6 +192,15 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            {showAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-primary transition hover:bg-background"
+              >
+                Administration
+              </Link>
+            )}
             {user && (
               <Link
                 href="/commandes"

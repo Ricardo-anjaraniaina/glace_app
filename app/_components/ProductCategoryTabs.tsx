@@ -49,7 +49,7 @@ export function ProductCategoryTabs() {
           <div
             role="tablist"
             aria-label="Filtrer par catégorie de glace"
-            className="flex flex-wrap gap-1 rounded-full bg-surface p-1.5 shadow-sm ring-1 ring-border"
+            className="flex w-full gap-0.5 rounded-full bg-surface p-1.5 shadow-sm ring-1 ring-border sm:w-auto sm:gap-1"
           >
             {TABS.map((tab) => {
               const isSelected = activeTab === tab
@@ -60,7 +60,7 @@ export function ProductCategoryTabs() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  className={`relative flex-1 rounded-full px-2 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors sm:flex-none sm:px-5 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     isSelected
                       ? 'text-primary-foreground'
                       : 'text-foreground/75 hover:text-primary'
