@@ -1,8 +1,13 @@
 import { createServerClient } from '@supabase/ssr'
+import { io } from 'next/cache'
 import { cookies } from 'next/headers'
 
 export async function createClient() {
   const cookieStore = await cookies()
+
+  // Supabase lit Date.now() pour vérifier l'expiration de la session : on sort
+  // du prérendu avant, sinon Next signale une valeur instable.
+  await io()
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

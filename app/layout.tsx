@@ -7,6 +7,7 @@ import { MotionProvider } from './_components/Motion'
 import { CartProvider } from './_components/CartProvider'
 import { Header } from './_components/Header'
 import { Footer } from './_components/Footer'
+import { PublicOnly } from './_components/PublicOnly'
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -35,16 +36,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${jakarta.variable} ${brand.variable} h-full scroll-smooth antialiased`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${fraunces.variable} ${jakarta.variable} ${brand.variable} h-full scroll-smooth antialiased`}>
       <body
         className="min-h-full flex flex-col overflow-x-hidden bg-background text-foreground"
         suppressHydrationWarning
       >
         <MotionProvider>
           <CartProvider>
-            <Header />
+            <PublicOnly>
+              <Header />
+            </PublicOnly>
             <main className="flex-1">{children}</main>
-            <Footer />
+            <PublicOnly>
+              <Footer />
+            </PublicOnly>
           </CartProvider>
         </MotionProvider>
         <Analytics />

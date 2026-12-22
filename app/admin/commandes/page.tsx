@@ -9,6 +9,7 @@ import {
   nextStatuses,
 } from '@/lib/admin/labels'
 import { OrderActions } from '../_components/OrderActions'
+import { PageTitle } from '../_components/Stats'
 
 const PAGE_SIZE = 40
 const TO_PROCESS = ['pending', 'confirmed', 'preparing']
@@ -228,7 +229,8 @@ async function OrdersList({ searchParams }: { searchParams: Promise<{ statut?: s
 
 export default function AdminOrdersPage(props: PageProps<'/admin/commandes'>) {
   return (
-    <div className="mt-8">
+    <div>
+      <PageTitle title="Commandes" subtitle="Suivre, faire avancer et encaisser les commandes." />
       <Suspense
         fallback={
           <div className="space-y-4">

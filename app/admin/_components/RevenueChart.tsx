@@ -73,7 +73,7 @@ export function RevenueChart({ data }: { data: ChartPoint[] }) {
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-5 flex items-center justify-between gap-3">
         <p className="text-xs text-muted">Chiffre d&apos;affaires par jour, commandes non annulées</p>
         <button
           type="button"
@@ -125,7 +125,7 @@ export function RevenueChart({ data }: { data: ChartPoint[] }) {
             {ticks.map((t) => (
               <span
                 key={t}
-                className="absolute right-0 -translate-y-1/2"
+                className="absolute right-0 translate-y-1/2 leading-none"
                 style={{ bottom: `${(t / max) * 100}%` }}
               >
                 {compact(t)}

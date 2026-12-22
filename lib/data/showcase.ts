@@ -1,3 +1,5 @@
+import type { Tint } from '@/app/_components/tints'
+
 export type ProductCategorySlug = 'Barquettes' | 'Cornets' | 'Esquimaux'
 
 export interface ShowcaseProduct {
@@ -13,7 +15,7 @@ export interface ShowcaseProduct {
   imageWidth: number
   imageHeight: number
   featured?: boolean
-  hasStrawberryAccent?: boolean
+  tint: Tint
 }
 
 export interface ConfirmedFlavor {
@@ -30,6 +32,19 @@ export const BRAND_LABEL = {
   height: 770,
 } as const
 
+export const CONTACT = {
+  name: 'Mme Haingo',
+  role: 'Gérante de R&H GLACE',
+  phone: '+261 38 68 063 48',
+  phoneHref: 'tel:+261386806348',
+  image: {
+    src: '/images/Fraîcheur et plaisir glacé R&H.png',
+    alt: 'Affiche R&H GLACE : une femme souriante présente une barquette aux saveurs vanille, coco et baobab',
+    width: 1230,
+    height: 1278,
+  },
+} as const
+
 export const HERO_FEATURED_IMAGE = {
   src: '/images/Pot de glace R&H aux trois saveurs.png',
   alt: 'Barquette de glace R&H GLACE avec son étiquette d’origine et trois saveurs',
@@ -40,6 +55,7 @@ export const HERO_FEATURED_IMAGE = {
 export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
   {
     id: 'barquette-trois-saveurs',
+    tint: 'sky',
     category: 'Barquettes',
     categoryLabel: 'Barquettes de glace',
     name: 'Barquette R&H aux trois saveurs',
@@ -55,6 +71,7 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
   },
   {
     id: 'trio-cornets-gourmands',
+    tint: 'strawberry',
     category: 'Cornets',
     categoryLabel: 'Cornets',
     name: 'Cornets individuels gourmands',
@@ -66,10 +83,10 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
     imageAlt: 'Trois cornets individuels vanille, chocolat et fraise nappés de chocolat',
     imageWidth: 1536,
     imageHeight: 1024,
-    hasStrawberryAccent: true,
   },
   {
     id: 'cornet-chocolat-noix',
+    tint: 'vanilla',
     category: 'Cornets',
     categoryLabel: 'Cornets',
     name: 'Cornet glacé nappé chocolat & noix',
@@ -81,10 +98,10 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
     imageAlt: 'Cornet glacé trois boules nappé de chocolat et éclats de noix',
     imageWidth: 1024,
     imageHeight: 1536,
-    hasStrawberryAccent: true,
   },
   {
     id: 'trio-esquimaux',
+    tint: 'mint',
     category: 'Esquimaux',
     categoryLabel: 'Esquimaux',
     name: 'Esquimaux givrés aux fruits & chocolat',
@@ -96,7 +113,6 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
     imageAlt: 'Trois esquimaux givrés au chocolat et aux fruits',
     imageWidth: 1536,
     imageHeight: 1024,
-    hasStrawberryAccent: true,
   },
 ]
 
