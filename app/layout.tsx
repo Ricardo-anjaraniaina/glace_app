@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 import localFont from 'next/font/local'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { MotionProvider } from './_components/Motion'
 import { CartProvider } from './_components/CartProvider'
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <Footer />
           </CartProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   )
