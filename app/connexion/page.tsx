@@ -56,6 +56,10 @@ function ConnexionForm() {
           email,
           password,
           options: {
+            // Le lien de confirmation ramène sur le site d'où vient l'inscription
+            // (localhost en local, le site en ligne en production).
+            // Cette adresse doit figurer dans « Redirect URLs » sur Supabase.
+            emailRedirectTo: `${window.location.origin}/connexion`,
             data: {
               full_name: fullName.trim(),
               phone: phone.trim(),
