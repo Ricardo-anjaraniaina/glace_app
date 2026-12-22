@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import {
   SHOWCASE_PRODUCTS,
   type ProductCategorySlug,
 } from '@/lib/data/showcase'
-import { ProductCard } from './ProductCard'
+import { FlavorList, ProductCard } from './ProductCard'
+import { TINTS } from './tints'
 import { Reveal } from './Motion'
 
 type FilterTab = 'Tout' | ProductCategorySlug
@@ -91,55 +93,32 @@ export function ProductCategoryTabs() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.4, ease: EASE }}
-              className="mt-10 overflow-hidden rounded-[2rem] border border-border bg-surface shadow-lg shadow-primary/5"
+              className={`mt-20 grid items-center rounded-[2rem] px-6 pb-8 sm:px-10 lg:mt-24 lg:grid-cols-2 lg:gap-10 lg:py-10 ${TINTS[highlightedProduct.tint]}`}
             >
-              <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
-                <div className="relative flex items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-peach/70 to-peach/25 p-6 lg:col-span-6">
-                  <div
-                    aria-hidden="true"
-                    className="blob-morph absolute h-64 w-64 bg-white/50"
-                  />
-                  <Image
-                    src={highlightedProduct.imageSrc}
-                    alt={highlightedProduct.imageAlt}
-                    width={highlightedProduct.imageWidth}
-                    height={highlightedProduct.imageHeight}
-                    sizes="(min-width: 1024px) 520px, 90vw"
-                    className="relative max-h-80 w-auto max-w-full object-contain drop-shadow-xl"
-                  />
-                </div>
+              <Image
+                src={highlightedProduct.imageSrc}
+                alt={highlightedProduct.imageAlt}
+                width={highlightedProduct.imageWidth}
+                height={highlightedProduct.imageHeight}
+                sizes="(min-width: 1024px) 600px, 90vw"
+                className="-mt-12 h-auto w-full drop-shadow-[0_24px_18px_rgb(23_36_58/0.25)] lg:-mt-24 lg:-ml-4 lg:w-[calc(100%+2rem)] lg:max-w-none"
+              />
 
-                <div className="lg:col-span-6">
-                  <span className="inline-block rounded-full bg-accent/25 px-3.5 py-1 text-xs font-bold text-foreground">
-                    {highlightedProduct.categoryLabel}
-                  </span>
-                  <h3 className="font-editorial mt-4 text-2xl font-semibold text-foreground sm:text-4xl">
-                    {highlightedProduct.name}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-muted">
-                    {highlightedProduct.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {highlightedProduct.flavors.map((flavor) => {
-                      const isStrawberry =
-                        highlightedProduct.hasStrawberryAccent &&
-                        flavor.toLowerCase() === 'fraise'
-                      return (
-                        <span
-                          key={flavor}
-                          className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                            isStrawberry
-                              ? 'bg-strawberry/15 text-strawberry'
-                              : 'bg-background text-foreground ring-1 ring-border'
-                          }`}
-                        >
-                          {flavor}
-                        </span>
-                      )
-                    })}
-                  </div>
-                </div>
+              <div className="mt-4 lg:mt-0">
+                <h3 className="font-editorial text-3xl leading-[1.05] font-semibold text-balance text-foreground sm:text-5xl">
+                  {highlightedProduct.name}
+                </h3>
+                <p className="mt-4 mb-6 max-w-md text-base leading-relaxed text-foreground/80">
+                  {highlightedProduct.description}
+                </p>
+                <FlavorList flavors={highlightedProduct.flavors} />
+                <Link
+                  href="/boutique"
+                  className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-7 text-base font-semibold text-white transition hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Voir la boutique
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </motion.div>
           )}
@@ -147,7 +126,7 @@ export function ProductCategoryTabs() {
 
         {/* Cartes complémentaires : apparition/sortie fluide au filtrage */}
         {remainingProducts.length > 0 && (
-          <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div layout className="mt-20 grid gap-x-6 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {remainingProducts.map((product) => (
                 <motion.div

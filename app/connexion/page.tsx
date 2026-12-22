@@ -93,13 +93,13 @@ function ConnexionForm() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-0 px-5 py-10 sm:py-16 lg:grid-cols-2">
+    <div className="mx-auto grid w-full max-w-md gap-0 px-4 py-6 sm:px-5 sm:py-12 lg:max-w-5xl lg:grid-cols-2 lg:py-16">
       {/* Panneau visuel (desktop) */}
       <motion.aside
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative hidden overflow-hidden rounded-l-[2rem] bg-gradient-to-br from-primary via-primary to-[#0B2F63] p-10 text-primary-foreground lg:flex lg:flex-col lg:justify-between"
+        className="relative hidden overflow-hidden rounded-l-4xl bg-linear-to-br from-primary via-primary to-[#0B2F63] p-10 text-primary-foreground lg:flex lg:flex-col lg:justify-between"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary-bright/40 blur-3xl" />
@@ -140,9 +140,9 @@ function ConnexionForm() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-[2rem] border border-border bg-surface p-7 shadow-xl shadow-primary/10 sm:p-10 lg:rounded-l-none lg:rounded-r-[2rem]"
+        className="min-w-0 rounded-3xl border border-border bg-surface p-5 shadow-xl shadow-primary/10 sm:rounded-[2rem] sm:p-8 lg:flex lg:flex-col lg:justify-center lg:rounded-l-none lg:rounded-r-[2rem] lg:p-10"
       >
-        <p className="font-brand text-3xl leading-none text-primary">R&amp;H GLACE</p>
+        <p className="font-brand text-2xl leading-none sm:text-3xl text-primary">R&amp;H GLACE</p>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={mode}
@@ -151,7 +151,7 @@ function ConnexionForm() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
           >
-            <h1 className="font-editorial mt-5 text-3xl font-semibold text-foreground sm:text-4xl">
+            <h1 className="font-editorial mt-4 text-2xl font-semibold text-foreground sm:mt-5 sm:text-4xl">
               {mode === 'login' ? 'Bon retour !' : 'Créer un compte'}
             </h1>
             <p className="mt-2 text-sm text-muted">
@@ -209,7 +209,7 @@ function ConnexionForm() {
               animate={{ opacity: 1, height: 'auto', x: [0, -6, 6, -4, 4, 0] }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.4 }}
-              className="mt-5 overflow-hidden rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+              className="mt-5 overflow-hidden rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm break-words text-rose-700"
             >
               {error}
             </motion.div>
@@ -220,7 +220,7 @@ function ConnexionForm() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-5 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+              className="mt-5 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm break-words text-emerald-700"
             >
               {message}
             </motion.div>
@@ -250,7 +250,7 @@ function ConnexionForm() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Ex : Rakoto Jean"
-                    className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                    className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-base text-foreground outline-none sm:text-sm transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                   />
                 </div>
                 <div>
@@ -265,7 +265,7 @@ function ConnexionForm() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Ex : 034 00 000 00"
-                    className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                    className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-base text-foreground outline-none sm:text-sm transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                   />
                 </div>
               </motion.div>
@@ -284,7 +284,7 @@ function ConnexionForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="vous@exemple.com"
-              className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-base text-foreground outline-none sm:text-sm transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </div>
 
@@ -302,7 +302,7 @@ function ConnexionForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 6 caractères"
-                className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 pr-20"
+                className="mt-1.5 w-full rounded-xl border border-border bg-surface-soft px-4 py-3 text-base text-foreground outline-none sm:text-sm transition placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 pr-20"
               />
               <button
                 type="button"
@@ -353,8 +353,8 @@ export default function ConnexionPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-md px-5 py-14">
-          <div className="h-96 animate-pulse rounded-[2rem] border border-border bg-surface" />
+        <div className="mx-auto max-w-md px-4 py-8 sm:px-5 sm:py-14">
+          <div className="h-96 animate-pulse rounded-3xl border border-border bg-surface" />
         </div>
       }
     >

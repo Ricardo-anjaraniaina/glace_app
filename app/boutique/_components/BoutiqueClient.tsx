@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ShopCategory, ShopProduct } from '@/lib/data/products'
 import { useCart } from '@/app/_components/CartProvider'
+import { TINTS, type Tint } from '@/app/_components/tints'
+import { YogurtBottle } from './YogurtBottle'
 
 interface BoutiqueClientProps {
   categories: ShopCategory[]
@@ -27,6 +29,16 @@ function resolveProductImage(product: ShopProduct): string | null {
     return '/images/Trio de cornets glacés gourmands.png'
   }
   return null
+}
+
+/** Le parfum choisit la couleur ; les produits multi-parfums prennent celle de leur gamme. */
+function resolveTint(product: ShopProduct): Tint {
+  const slug = `${product.slug} ${product.category?.slug ?? ''}`.toLowerCase()
+  if (slug.includes('barquette')) return 'sky'
+  if (slug.includes('yaourt')) return 'mint'
+  if (slug.includes('vanille')) return 'vanilla'
+  if (slug.includes('baobab') || slug.includes('cornet')) return 'strawberry'
+  return 'sky'
 }
 
 export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
@@ -145,6 +157,8 @@ export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => {
             const imageSrc = resolveProductImage(product)
+            const [title, ...rest] = product.name.split(' — ')
+            const subtitle = rest.join(' — ')
             const qty = getQty(product.id)
             const isPending = pendingActionId === product.id
             const isAdded = justAddedId === product.id
@@ -152,60 +166,52 @@ export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition hover:shadow-md"
+                className="group flex flex-col rounded-[2rem] bg-surface p-3 shadow-[0_10px_30px_-18px_rgb(23_36_58/0.35)]"
               >
-                <div className="flex h-52 items-center justify-center bg-surface-soft p-5">
+                <div
+                  className={`relative flex h-60 items-center justify-center rounded-[1.4rem] p-5 ${TINTS[resolveTint(product)]} ${
+                    product.is_available ? '' : 'opacity-60 grayscale'
+                  }`}
+                >
                   {imageSrc ? (
                     <Image
                       src={imageSrc}
                       alt={product.name}
                       width={600}
                       height={450}
-                      className="max-h-full w-auto max-w-full object-contain"
+                      className="h-full w-full object-contain drop-shadow-[0_14px_12px_rgb(23_36_58/0.22)] transition duration-500 group-hover:-translate-y-1 group-hover:scale-105"
                     />
+                  ) : product.slug.toLowerCase().includes('yaourt') ||
+                    product.category?.slug?.toLowerCase().includes('yaourt') ? (
+                    <YogurtBottle large={!product.name.toLowerCase().includes('petit')} />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center rounded-2xl bg-peach/45 px-4 text-center text-sm font-semibold text-primary">
-                      R&amp;H GLACE
-                    </div>
+                    <span className="font-brand text-3xl text-primary">R&amp;H Glace</span>
                   )}
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between border-t border-border/70 p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      {product.category?.name && (
-                        <span className="inline-block rounded-full bg-background px-3 py-0.5 text-xs font-semibold text-primary ring-1 ring-border">
-                          {product.category.name}
+                <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <h2 className="font-editorial text-xl leading-tight font-semibold text-foreground">
+                      {title}
+                      {subtitle && (
+                        <span className="mt-1 block font-sans text-sm font-semibold tracking-normal">
+                          {subtitle}
                         </span>
                       )}
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          product.is_available
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-rose-50 text-rose-600'
-                        }`}
-                      >
-                        {product.is_available ? 'Disponible' : 'Rupture'}
-                      </span>
-                    </div>
-
-                    <h2 className="font-editorial mt-3 text-lg font-bold text-foreground">
-                      {product.name}
                     </h2>
-
-                    {product.description && (
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {product.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-5 border-t border-border/60 pt-4">
-                    <p className="text-xl font-extrabold text-primary">
+                    <p className="shrink-0 text-xl leading-tight font-extrabold whitespace-nowrap text-primary">
                       {product.price.toLocaleString('fr-FR')} Ar
                     </p>
+                  </div>
+                  {product.description && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{product.description}</p>
+                  )}
+                  {!product.is_available && (
+                    <p className="mt-2 text-sm font-semibold text-rose-700">En rupture de stock</p>
+                  )}
 
-                    <div className="mt-3 flex items-center gap-2.5">
+                  <div className="mt-auto pt-5">
+                    <div className="flex items-center gap-2.5">
                       {/* Sélecteur de quantité */}
                       <div className="inline-flex items-center rounded-full border border-border bg-surface-soft">
                         <button
@@ -213,7 +219,7 @@ export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
                           onClick={() => setQty(product.id, qty - 1)}
                           disabled={!product.is_available || qty <= 1}
                           aria-label={`Diminuer la quantité de ${product.name}`}
-                          className="h-9 w-9 text-base font-bold text-foreground transition hover:text-primary disabled:opacity-40"
+                          className="h-11 w-10 text-base font-bold text-foreground transition hover:text-primary disabled:opacity-40"
                         >
                           −
                         </button>
@@ -225,7 +231,7 @@ export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
                           onClick={() => setQty(product.id, qty + 1)}
                           disabled={!product.is_available}
                           aria-label={`Augmenter la quantité de ${product.name}`}
-                          className="h-9 w-9 text-base font-bold text-foreground transition hover:text-primary disabled:opacity-40"
+                          className="h-11 w-10 text-base font-bold text-foreground transition hover:text-primary disabled:opacity-40"
                         >
                           +
                         </button>
@@ -235,7 +241,7 @@ export function BoutiqueClient({ categories, products }: BoutiqueClientProps) {
                         type="button"
                         onClick={() => handleAdd(product)}
                         disabled={!product.is_available || isPending}
-                        className={`flex-1 rounded-full px-4 py-2.5 text-sm font-semibold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                        className={`min-h-11 flex-1 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 ${
                           isAdded
                             ? 'bg-emerald-600 text-white'
                             : 'bg-primary text-primary-foreground hover:bg-primary-bright'

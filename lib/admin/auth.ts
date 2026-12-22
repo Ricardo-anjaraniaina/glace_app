@@ -14,13 +14,25 @@ export async function requireAdminPage(
 
   if (!user) redirect(`/connexion?next=${encodeURIComponent(next)}`)
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from('profiles')
     .select('role')
     .eq('id', user.id)
     .maybeSingle()
 
-  if (profile?.role !== 'admin') redirect('/')
+  if (profile?.role !== 'admin') {
+    // Aide au diagnostic (visible dans le terminal ou les logs Vercel)
+    console.warn(
+      '[admin] accès refusé ' +
+        JSON.stringify({
+          userId: user.id,
+          role: profile?.role ?? null,
+          profileFound: Boolean(profile),
+          error: error?.message ?? null,
+        })
+    )
+    redirect('/')
+  }
 
   return { supabase, userId: user.id }
 }

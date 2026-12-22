@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCart } from './CartProvider'
 import { createClient } from '@/lib/supabase/client'
 import { FiShoppingCart} from 'react-icons/fi'
+import { Avatar, UserMenu, getDisplayName } from './UserMenu'
 
 const NAV_LINKS = [
   { href: '/#accueil', label: 'Accueil' },
@@ -81,22 +82,6 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          {showAdmin && (
-            <Link
-              href="/admin"
-              className="nav-link rounded-md px-1 py-1 text-sm font-semibold text-primary transition hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Administration
-            </Link>
-          )}
-          {user && (
-            <Link
-              href="/commandes"
-              className="nav-link rounded-md px-1 py-1 text-sm font-medium text-foreground/80 transition hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Mes commandes
-            </Link>
-          )}
         </nav>
 
         {/* Panier + Connexion + Menu mobile */}
@@ -118,13 +103,7 @@ export function Header() {
           </Link>
 
           {user ? (
-            <button
-              type="button"
-              onClick={() => signOut()}
-              className="hidden rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-muted transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
-            >
-              Déconnexion
-            </button>
+            <UserMenu user={user} isAdmin={showAdmin} onSignOut={() => signOut()} />
           ) : (
             <Link
               href="/connexion"
@@ -182,6 +161,17 @@ export function Header() {
         >
           <div className="py-4">
           <div className="flex flex-col gap-1.5">
+            {user && (
+              <div className="mb-2 flex items-center gap-3 rounded-2xl bg-surface-soft p-3">
+                <Avatar user={user} className="h-11 w-11 text-sm" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {getDisplayName(user)}
+                  </p>
+                  <p className="truncate text-xs text-muted">{user.email}</p>
+                </div>
+              </div>
+            )}
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}

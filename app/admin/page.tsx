@@ -4,46 +4,9 @@ import { requireAdminPage } from '@/lib/admin/auth'
 import { formatAr } from '@/lib/admin/labels'
 import { getDashboardStats, getStockProducts } from '@/lib/data/admin'
 import { RevenueChart } from './_components/RevenueChart'
+import { Delta, PageTitle, PeriodFilter, Tile } from './_components/Stats'
 
 const RANGES = [7, 14, 30] as const
-
-function Delta({ current, previous }: { current: number; previous: number }) {
-  if (previous === 0 && current === 0) return null
-  if (previous === 0) {
-    return <span className="text-xs text-muted">Nouveau sur la période</span>
-  }
-  const pct = Math.round(((current - previous) / previous) * 100)
-  const up = pct >= 0
-  return (
-    <span
-      className={`inline-flex items-center gap-1 text-xs font-semibold ${
-        up ? 'text-emerald-700' : 'text-rose-700'
-      }`}
-    >
-      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-      {up ? '+' : ''}
-      {pct} % <span className="font-normal text-muted">vs période précédente</span>
-    </span>
-  )
-}
-
-function Tile({
-  label,
-  value,
-  children,
-}: {
-  label: string
-  value: string
-  children?: React.ReactNode
-}) {
-  return (
-    <div className="rounded-3xl border border-border bg-surface p-5 shadow-sm">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="font-editorial mt-1 text-3xl font-semibold text-foreground">{value}</p>
-      <div className="mt-1.5 min-h-4">{children}</div>
-    </div>
-  )
-}
 
 async function Dashboard({ searchParams }: { searchParams: Promise<{ jours?: string }> }) {
   const { jours } = await searchParams
@@ -72,22 +35,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<{ jours?: str
   return (
     <div className="space-y-6">
       {/* Filtre de période : une rangée au-dessus du contenu */}
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Période">
-        {RANGES.map((r) => (
-          <Link
-            key={r}
-            href={r === 14 ? '/admin' : `/admin?jours=${r}`}
-            aria-current={r === days ? 'true' : undefined}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
-              r === days
-                ? 'bg-primary text-primary-foreground'
-                : 'border border-border bg-surface text-foreground/75 hover:text-primary'
-            }`}
-          >
-            {r} jours
-          </Link>
-        ))}
-      </div>
+      <PeriodFilter path="/admin" ranges={RANGES} current={days} defaultRange={14} />
 
       {/* Chiffre phare */}
       <div className="rounded-[2rem] bg-gradient-to-br from-primary to-[#0B2F63] p-7 text-primary-foreground shadow-lg shadow-primary/20 sm:p-9">
@@ -108,7 +56,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<{ jours?: str
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Tile label="Commandes" value={String(stats.orders)}>
           <Delta current={stats.orders} previous={stats.previousOrders} />
         </Tile>
@@ -135,7 +83,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<{ jours?: str
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2">
         <section className="rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-7">
           <h2 className="font-editorial text-xl font-semibold text-foreground">Produits les plus vendus</h2>
           <p className="mt-1 text-xs text-muted">Quantités vendues sur {days} jours</p>
@@ -203,7 +151,8 @@ async function Dashboard({ searchParams }: { searchParams: Promise<{ jours?: str
 
 export default function AdminDashboardPage(props: PageProps<'/admin'>) {
   return (
-    <div className="mt-8">
+    <div>
+      <PageTitle title="Tableau de bord" subtitle="L'activité de la boutique en un coup d'œil." />
       <Suspense
         fallback={
           <div className="space-y-4">

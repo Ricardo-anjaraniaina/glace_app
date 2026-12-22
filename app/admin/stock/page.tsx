@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { requireAdminPage } from '@/lib/admin/auth'
 import { getRecentStockMovements, getStockProducts } from '@/lib/data/admin'
+import { PageTitle } from '../_components/Stats'
 import { StockRow } from '../_components/StockRow'
 
 const REASONS: Record<string, string> = {
@@ -132,7 +133,8 @@ async function StockContent() {
 
 export default function AdminStockPage() {
   return (
-    <div className="mt-8">
+    <div>
+      <PageTitle title="Stock" subtitle="Quantités, seuils et mouvements des produits." />
       <Suspense
         fallback={
           <div className="space-y-4">

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { SHOWCASE_PRODUCTS } from '@/lib/data/showcase'
 import { Reveal, Stagger, StaggerItem } from './Motion'
+import { TINTS } from './tints'
 
 export function FeaturedProducts() {
   return (
@@ -36,7 +37,7 @@ export function FeaturedProducts() {
               href="#nos-glaces"
               className="group block h-full rounded-3xl border border-border bg-surface p-4 text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-t-[6rem] rounded-b-2xl bg-gradient-to-b from-peach/70 to-peach/25 p-4">
+              <div className={`relative flex h-48 items-center justify-center overflow-hidden rounded-t-[6rem] rounded-b-2xl p-4 ${TINTS[product.tint]}`}>
                 <Image
                   src={product.imageSrc}
                   alt={product.imageAlt}
