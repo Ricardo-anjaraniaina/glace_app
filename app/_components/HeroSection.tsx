@@ -95,7 +95,7 @@ export function HeroSection() {
             </motion.div>
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
               <a
-                href="#nos-creations"
+                href="#nos-glaces"
                 className="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3.5 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Découvrir nos glaces
@@ -141,9 +141,9 @@ export function HeroSection() {
 
           <motion.div
             style={{ y: imageY }}
-            initial={{ opacity: 0, y: 40, rotate: -3 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.2 }}
+            initial={{ y: 24, rotate: -3 }}
+            animate={{ y: 0, rotate: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
             className="relative z-10 w-full max-w-lg px-2 py-4"
           >
             <motion.div
@@ -155,7 +155,7 @@ export function HeroSection() {
                 alt={HERO_FEATURED_IMAGE.alt}
                 width={HERO_FEATURED_IMAGE.width}
                 height={HERO_FEATURED_IMAGE.height}
-                priority
+                preload
                 sizes="(min-width: 1024px) 512px, 90vw"
                 className="h-auto w-full object-contain drop-shadow-[0_24px_30px_rgba(6,74,155,0.22)]"
               />

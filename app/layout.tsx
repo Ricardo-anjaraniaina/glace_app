@@ -29,7 +29,7 @@ const brand = localFont({
 export const metadata: Metadata = {
   title: 'R&H GLACE — Saveurs de Menabe',
   description:
-    'Le plaisir glacé à tout moment ! Découvrez les glaces R&H GLACE : barquettes, cornets et esquimaux.',
+    'Le plaisir glacé à tout moment ! Découvrez les glaces R&H GLACE : barquettes, esquimaux et yaourts à boire.',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
