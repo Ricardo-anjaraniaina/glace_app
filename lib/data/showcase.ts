@@ -18,13 +18,6 @@ export interface ShowcaseProduct {
   tint: Tint
 }
 
-export interface ConfirmedFlavor {
-  name: string
-  sourceNote: string
-  description: string
-  dotColor: string
-}
-
 export const CONTACT = {
   name: 'Mme Malala',
   role: 'Gérante de R&H GLACE',
@@ -106,29 +99,5 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
     imageAlt: 'Trois esquimaux givrés au chocolat et aux fruits',
     imageWidth: 1536,
     imageHeight: 1024,
-  },
-]
-
-export const CONFIRMED_FLAVORS: readonly ConfirmedFlavor[] = [
-  {
-    name: 'Vanille',
-    sourceNote: 'Saveur confirmée sur l’étiquette',
-    description:
-      'Une douceur classique et parfumée, représentée sur l’étiquette d’origine R&H GLACE.',
-    dotColor: '#F5AE16',
-  },
-  {
-    name: 'Coco',
-    sourceNote: 'Saveur confirmée sur l’étiquette',
-    description:
-      'Une saveur tropicale fraîche et onctueuse à la noix de coco, signature des Saveurs de Menabe.',
-    dotColor: '#1685D8',
-  },
-  {
-    name: 'Baobab',
-    sourceNote: 'Saveur confirmée sur l’étiquette',
-    description:
-      'Le goût fruité et caractéristique du fruit de baobab, emblématique du Menabe.',
-    dotColor: '#C2412D',
   },
 ]

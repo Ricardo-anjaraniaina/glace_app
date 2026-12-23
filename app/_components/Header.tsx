@@ -9,7 +9,6 @@ import { CONTACT } from '@/lib/data/showcase'
 const NAV_LINKS = [
   { href: '/#accueil', label: 'Accueil' },
   { href: '/#nos-glaces', label: 'Nos glaces' },
-  { href: '/#nos-saveurs', label: 'Nos saveurs' },
   { href: '/#contact', label: 'Contact' },
 ] as const
 

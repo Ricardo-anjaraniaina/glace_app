@@ -97,15 +97,15 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Saveurs confirmées */}
+          {/* Nos saveurs */}
           <div>
             <h2 className="text-xs font-semibold tracking-wider text-accent uppercase">
-              Saveurs confirmées
+              Nos saveurs
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link
-                  href="/#nos-saveurs"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Vanille
@@ -113,7 +113,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#nos-saveurs"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Coco
@@ -121,7 +121,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#nos-saveurs"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Baobab
