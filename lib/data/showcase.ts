@@ -33,7 +33,7 @@ export const BRAND_LABEL = {
 } as const
 
 export const CONTACT = {
-  name: 'Mme Haingo',
+  name: 'Mme Malala',
   role: 'Gérante de R&H GLACE',
   phone: '+261 38 68 063 48',
   phoneHref: 'tel:+261386806348',
