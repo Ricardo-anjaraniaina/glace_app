@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { FiPhone } from 'react-icons/fi'
 import { CONTACT } from '@/lib/data/showcase'
 import { Reveal } from './Motion'
@@ -48,12 +47,12 @@ export function ContactCta() {
               <FiPhone aria-hidden="true" className="h-4.5 w-4.5" />
               Appeler
             </a>
-            <Link
-              href="/boutique"
+            <a
+              href="#nos-glaces"
               className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full px-6 text-base font-semibold whitespace-nowrap text-white ring-1 ring-white/50 transition ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none"
             >
-              Voir la boutique
-            </Link>
+              Voir nos glaces
+            </a>
           </div>
         </div>
       </Reveal>

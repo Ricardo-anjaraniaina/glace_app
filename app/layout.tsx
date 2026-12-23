@@ -4,10 +4,8 @@ import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { MotionProvider } from './_components/Motion'
-import { CartProvider } from './_components/CartProvider'
 import { Header } from './_components/Header'
 import { Footer } from './_components/Footer'
-import { PublicOnly } from './_components/PublicOnly'
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -31,7 +29,7 @@ const brand = localFont({
 export const metadata: Metadata = {
   title: 'R&H GLACE — Saveurs de Menabe',
   description:
-    'Le plaisir glacé à tout moment ! Découvrez et commandez les glaces R&H GLACE.',
+    'Le plaisir glacé à tout moment ! Découvrez les glaces R&H GLACE : barquettes, cornets et esquimaux.',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -42,15 +40,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         suppressHydrationWarning
       >
         <MotionProvider>
-          <CartProvider>
-            <PublicOnly>
-              <Header />
-            </PublicOnly>
-            <main className="flex-1">{children}</main>
-            <PublicOnly>
-              <Footer />
-            </PublicOnly>
-          </CartProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
         </MotionProvider>
         <Analytics />
       </body>

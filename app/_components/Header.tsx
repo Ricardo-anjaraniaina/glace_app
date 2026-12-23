@@ -3,43 +3,20 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useCart } from './CartProvider'
-import { createClient } from '@/lib/supabase/client'
-import { FiShoppingCart} from 'react-icons/fi'
-import { Avatar, UserMenu, getDisplayName } from './UserMenu'
+import { FiPhone } from 'react-icons/fi'
+import { CONTACT } from '@/lib/data/showcase'
 
 const NAV_LINKS = [
   { href: '/#accueil', label: 'Accueil' },
-  { href: '/boutique', label: 'Boutique' },
+  { href: '/#nos-glaces', label: 'Nos glaces' },
   { href: '/#nos-saveurs', label: 'Nos saveurs' },
   { href: '/#notre-histoire', label: 'Notre histoire' },
+  { href: '/#contact', label: 'Contact' },
 ] as const
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [isAdmin, setIsAdmin] = useState(false)
-  const { user, totalCount, signOut } = useCart()
-
-  // Le lien Administration n'apparaît que pour les comptes admin
-  // (la protection réelle reste côté serveur et base de données).
-  const userId = user?.id
-  const showAdmin = Boolean(userId) && isAdmin
-  useEffect(() => {
-    if (!userId) return
-    let active = true
-    createClient()
-      .from('profiles')
-      .select('role')
-      .eq('id', userId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (active) setIsAdmin(data?.role === 'admin')
-      })
-    return () => {
-      active = false
-    }
-  }, [userId])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -84,34 +61,16 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Panier + Connexion + Menu mobile */}
+        {/* Appel + Menu mobile */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/panier"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-sm font-semibold sm:px-4 text-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          <a
+            href={CONTACT.phoneHref}
+            aria-label={`Appeler ${CONTACT.name} au ${CONTACT.phone}`}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5"
           >
-            <span><FiShoppingCart size={22}/></span>
-            <motion.span
-              key={totalCount}
-              initial={{ scale: 1.6 }}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-accent-foreground"
-            >
-              {totalCount}
-            </motion.span>
-          </Link>
-
-          {user ? (
-            <UserMenu user={user} isAdmin={showAdmin} onSignOut={() => signOut()} />
-          ) : (
-            <Link
-              href="/connexion"
-              className="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
-            >
-              Connexion
-            </Link>
-          )}
+            <FiPhone aria-hidden="true" className="h-4 w-4" />
+            Appeler
+          </a>
 
           <button
             type="button"
@@ -161,17 +120,6 @@ export function Header() {
         >
           <div className="py-4">
           <div className="flex flex-col gap-1.5">
-            {user && (
-              <div className="mb-2 flex items-center gap-3 rounded-2xl bg-surface-soft p-3">
-                <Avatar user={user} className="h-11 w-11 text-sm" />
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-foreground">
-                    {getDisplayName(user)}
-                  </p>
-                  <p className="truncate text-xs text-muted">{user.email}</p>
-                </div>
-              </div>
-            )}
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -182,51 +130,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            {showAdmin && (
-              <Link
-                href="/admin"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-primary transition hover:bg-background"
-              >
-                Administration
-              </Link>
-            )}
-            {user && (
-              <Link
-                href="/commandes"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-background hover:text-primary"
-              >
-                Mes commandes
-              </Link>
-            )}
-            <Link
-              href="/boutique"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-bright"
-            >
-              Commander en boutique
-            </Link>
-            {user ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  signOut()
-                }}
-                className="mt-1 inline-flex justify-center rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted"
-              >
-                Déconnexion
-              </button>
-            ) : (
-              <Link
-                href="/connexion"
-                onClick={() => setMenuOpen(false)}
-                className="mt-1 inline-flex justify-center rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-primary"
-              >
-                Connexion
-              </Link>
-            )}
           </div>
           </div>
         </motion.nav>

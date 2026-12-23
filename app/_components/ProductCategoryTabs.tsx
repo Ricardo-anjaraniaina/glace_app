@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import {
   SHOWCASE_PRODUCTS,
@@ -112,13 +111,13 @@ export function ProductCategoryTabs() {
                   {highlightedProduct.description}
                 </p>
                 <FlavorList flavors={highlightedProduct.flavors} />
-                <Link
-                  href="/boutique"
+                <a
+                  href="#contact"
                   className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-7 text-base font-semibold text-white transition hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  Voir la boutique
+                  Commander par téléphone
                   <span aria-hidden="true">→</span>
-                </Link>
+                </a>
               </div>
             </motion.div>
           )}

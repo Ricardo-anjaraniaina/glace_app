@@ -38,7 +38,7 @@ export const CONTACT = {
   phone: '+261 38 68 063 48',
   phoneHref: 'tel:+261386806348',
   image: {
-    src: '/images/Fraîcheur et plaisir glacé R&H.png',
+    src: '/images/affiche-contact.png',
     alt: 'Affiche R&H GLACE : une femme souriante présente une barquette aux saveurs vanille, coco et baobab',
     width: 1230,
     height: 1278,
@@ -46,7 +46,7 @@ export const CONTACT = {
 } as const
 
 export const HERO_FEATURED_IMAGE = {
-  src: '/images/Pot de glace R&H aux trois saveurs.png',
+  src: '/images/pot-trois-saveurs.png',
   alt: 'Barquette de glace R&H GLACE avec son étiquette d’origine et trois saveurs',
   width: 1536,
   height: 1024,
@@ -63,7 +63,7 @@ export const SHOWCASE_PRODUCTS: readonly ShowcaseProduct[] = [
     description:
       'La barquette R&H GLACE présentée avec son étiquette illustrée d’origine, réunissant les trois saveurs phares de la marque.',
     flavors: ['Vanille', 'Coco', 'Baobab'],
-    imageSrc: '/images/Pot de glace R&H aux trois saveurs.png',
+    imageSrc: '/images/pot-trois-saveurs.png',
     imageAlt: 'Barquette R&H GLACE aux trois saveurs : Vanille, Coco et Baobab',
     imageWidth: 1536,
     imageHeight: 1024,

@@ -47,18 +47,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/boutique"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Boutique
+                  Nos glaces
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/panier"
+                  href="/#contact"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  Mon panier
+                  Contact
                 </Link>
               </li>
               <li>
@@ -80,7 +80,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link
-                  href="/boutique"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Barquettes de glace
@@ -88,7 +88,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/boutique"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Cornets
@@ -96,7 +96,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/boutique"
+                  href="/#nos-glaces"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Esquimaux
