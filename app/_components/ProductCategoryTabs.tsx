@@ -29,16 +29,16 @@ export function ProductCategoryTabs() {
 
   return (
     <section
-      id="nos-glaces"
+      id="nos-creations"
       className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
     >
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-            La carte R&amp;H GLACE
+            Barquettes, cornets et esquimaux
           </p>
           <h2 className="font-editorial mt-2 text-3xl font-semibold text-foreground sm:text-5xl">
-            Nos glaces
+            Nos créations
           </h2>
           <p className="mt-3 text-base text-muted">
             Une pause fraîche et gourmande à chaque instant.

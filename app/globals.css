@@ -71,6 +71,7 @@ body {
   50% { border-radius: 56% 44% 46% 54% / 54% 56% 44% 46%; }
 }
 .blob-morph {
+  border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
   animation: blob-morph 12s ease-in-out infinite;
 }
 
@@ -115,5 +116,117 @@ body {
   }
   html {
     scroll-behavior: auto !important;
+  }
+}
+
+/* Carte façon affiche : --u vaut 1 px de l'affiche de référence (700 × 990) */
+.menu-card {
+  container-type: inline-size;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.menu-poster {
+  --u: calc(100cqw / 700);
+  position: relative;
+  overflow: hidden;
+  background: #F8F7E8;
+  color: #3A2A26;
+}
+.menu-header {
+  position: relative;
+  height: calc(var(--u) * 310);
+}
+.menu-mug {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--u) * 280);
+}
+.menu-title {
+  position: absolute;
+  top: calc(var(--u) * 92);
+  left: calc(var(--u) * 280);
+  width: calc(var(--u) * 348);
+}
+.menu-sundae {
+  display: block;
+  width: 72cqw;
+  margin: 1rem 0 0 auto;
+}
+.menu-category {
+  padding: 1.5rem 1.5rem 1rem;
+}
+.menu-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 172px;
+  height: 48px;
+  margin-inline: auto;
+  border-radius: 999px;
+  color: #512B27;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.menu-list {
+  margin-top: 1rem;
+}
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.menu-dots {
+  flex: 1;
+  height: 1.5px;
+  margin-top: 0.2em;
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px);
+}
+
+/* Dès que la place suffit : positions exactes de l'affiche */
+@container (min-width: 580px) {
+  .menu-poster {
+    aspect-ratio: 700 / 990;
+  }
+  .menu-header {
+    position: static;
+    height: auto;
+  }
+  .menu-category {
+    position: absolute;
+    top: calc(var(--u) * 333);
+    left: calc(var(--u) * 87);
+    width: calc(var(--u) * 237);
+    padding: 0;
+  }
+  .menu-category:nth-child(3) {
+    left: calc(var(--u) * 384);
+  }
+  .menu-category:nth-child(4) {
+    top: calc(var(--u) * 630);
+  }
+  .menu-pill {
+    width: calc(var(--u) * 172);
+    height: calc(var(--u) * 48);
+    font-size: calc(var(--u) * 20);
+  }
+  .menu-list {
+    margin-top: calc(var(--u) * 21);
+  }
+  .menu-row {
+    gap: calc(var(--u) * 7);
+    height: calc(var(--u) * 43);
+    font-size: calc(var(--u) * 17);
+  }
+  .menu-sundae {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc(var(--u) * 366);
+    margin: 0;
   }
 }

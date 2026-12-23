@@ -61,14 +61,6 @@ export function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/#notre-histoire"
-                  className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Notre histoire
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -80,7 +72,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link
-                  href="/#nos-glaces"
+                  href="/#nos-creations"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Barquettes de glace
@@ -88,7 +80,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#nos-glaces"
+                  href="/#nos-creations"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Cornets
@@ -96,7 +88,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#nos-glaces"
+                  href="/#nos-creations"
                   className="inline-block transition hover:translate-x-1 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Esquimaux

@@ -25,13 +25,6 @@ export interface ConfirmedFlavor {
   dotColor: string
 }
 
-export const BRAND_LABEL = {
-  src: '/images/rh-glace-label.jpg',
-  alt: 'Étiquette de conditionnement R&H GLACE — Saveurs de Menabe, Le plaisir glacé à tout moment !',
-  width: 1026,
-  height: 770,
-} as const
-
 export const CONTACT = {
   name: 'Mme Malala',
   role: 'Gérante de R&H GLACE',
