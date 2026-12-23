@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import {
   SHOWCASE_PRODUCTS,
@@ -30,16 +29,16 @@ export function ProductCategoryTabs() {
 
   return (
     <section
-      id="nos-glaces"
+      id="nos-creations"
       className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
     >
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-            La carte R&amp;H GLACE
+            Barquettes, cornets et esquimaux
           </p>
           <h2 className="font-editorial mt-2 text-3xl font-semibold text-foreground sm:text-5xl">
-            Nos glaces
+            Nos créations
           </h2>
           <p className="mt-3 text-base text-muted">
             Une pause fraîche et gourmande à chaque instant.
@@ -112,13 +111,13 @@ export function ProductCategoryTabs() {
                   {highlightedProduct.description}
                 </p>
                 <FlavorList flavors={highlightedProduct.flavors} />
-                <Link
-                  href="/boutique"
+                <a
+                  href="#contact"
                   className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-7 text-base font-semibold text-white transition hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  Voir la boutique
+                  Commander par téléphone
                   <span aria-hidden="true">→</span>
-                </Link>
+                </a>
               </div>
             </motion.div>
           )}

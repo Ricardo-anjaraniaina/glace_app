@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { FiPhone } from 'react-icons/fi'
 import { CONTACT } from '@/lib/data/showcase'
 import { Reveal } from './Motion'
@@ -12,7 +11,7 @@ export function ContactCta() {
     >
       <Reveal
         y={40}
-        className="grid overflow-hidden rounded-[2rem] bg-primary text-primary-foreground lg:grid-cols-2"
+        className="grid overflow-hidden rounded-4xl bg-primary text-primary-foreground lg:grid-cols-2"
       >
         <Image
           src={CONTACT.image.src}
@@ -28,7 +27,7 @@ export function ContactCta() {
             Une envie de glace&nbsp;? Appelez-nous.
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-blue-100">
-            Pour une commande ou une question, {CONTACT.name} vous répond directement.
+            Pour une commande, {CONTACT.name} est prête à vous prendre en charge.
           </p>
 
           <div className="mt-9 border-t border-white/25 pt-7">
@@ -45,15 +44,15 @@ export function ContactCta() {
               aria-label={`Appeler ${CONTACT.name} au ${CONTACT.phone}`}
               className="inline-flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-accent px-7 text-base font-bold text-accent-foreground transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none"
             >
-              <FiPhone aria-hidden="true" className="h-[18px] w-[18px]" />
+              <FiPhone aria-hidden="true" className="h-4.5 w-4.5" />
               Appeler
             </a>
-            <Link
-              href="/boutique"
+            <a
+              href="#nos-glaces"
               className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full px-6 text-base font-semibold whitespace-nowrap text-white ring-1 ring-white/50 transition ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-none"
             >
-              Voir la boutique
-            </Link>
+              Voir nos glaces
+            </a>
           </div>
         </div>
       </Reveal>

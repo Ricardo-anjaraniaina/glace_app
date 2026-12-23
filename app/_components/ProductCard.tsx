@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import type { ShowcaseProduct } from '@/lib/data/showcase'
 import { TINTS } from './tints'
 
@@ -53,14 +52,14 @@ export function ProductCard({ product }: { product: ShowcaseProduct }) {
 
       <div className="mt-auto">
         <FlavorList flavors={product.flavors} />
-        <Link
-          href="/boutique"
-          aria-label={`Voir la boutique : ${product.name}`}
+        <a
+          href="#contact"
+          aria-label={`Commander par téléphone : ${product.name}`}
           className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-white transition after:absolute after:inset-0 after:rounded-[2rem] group-hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          Voir la boutique
+          Commander par téléphone
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        </a>
       </div>
     </article>
   )
